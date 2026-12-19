@@ -1,0 +1,24 @@
+name: Hypewave API Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-hypewave:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Test Hypewave API
+        env:
+          HYPEWAVE_API_KEY: ${{ secrets.HYPEWAVE_API_KEY }}
+        run: |
+          curl --fail --silent --show-error \
+            "https://hypewave.ai/api/v1/models?modality=video" \
+            -H "Authorization: Bearer $HYPEWAVE_API_KEY" \
+            -o models.json
+
+          python -m json.tool models.json
+          echo "HYPEWAVE CONNECTED SUCCESSFULLY"
