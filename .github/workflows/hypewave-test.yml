@@ -2,7 +2,11 @@ name: Hypewave API Test
 
 on:
   workflow_dispatch:
-
+  push:
+    branches:
+      - moon-bound-mobile
+    paths:
+      - '.github/workflows/hypewave-test.yml'
 permissions:
   contents: read
 
