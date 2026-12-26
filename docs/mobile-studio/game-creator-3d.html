@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101316">
+<title>3D Game Creator · OpenMontage</title>
+<link rel="stylesheet" href="./rally.css">
+</head>
+<body>
+<header><nav>
+<a href="./" aria-label="Back to studio" class="icon"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>
+<h1>3D Game Creator</h1>
+<div class="space"></div>
+<button id="files" aria-label="Export or open project" title="Export or open project"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Export</span></button>
+<button id="play" class="hot" disabled><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l13 8-13 8z"/></svg>Play</button>
+</nav></header>
+<main>
+<section class="work">
+<div id="stage">
+  <canvas id="view" aria-label="3D race preview. Drag sideways to orbit the car."></canvas>
+  <div id="status" role="status">Starting 3D engine…</div>
+  <div class="editor visor"><span id="quality"></span><button id="camera" title="Reset camera" aria-label="Reset camera"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/></svg></button></div>
+  <div class="editor under">Drag to orbit</div>
+  <div id="hud" hidden>
+    <div class="telemetry"><div><b id="km">0</b> km/h</div><div class="clock"><b id="timer">0.00</b> s</div><div id="gems">0 rings</div>
+    <button id="pause" aria-label="Pause">Ⅱ</button></div>
+    <div class="distance"><div id="meter"></div></div>
+    <div id="toast" role="status"></div>
+    <div class="controls">
+      <button data-action="left" aria-label="Steer left">◀</button>
+      <button data-action="right" aria-label="Steer right">▶</button>
+      <div class="space"></div>
+      <button data-action="brake">Brake</button>
+      <button data-action="nitro" class="hot">Boost</button>
+    </div>
+    <div id="overlay" hidden><div>
+      <h2 id="headline"></h2><p id="outcome"></p>
+      <button id="continue" class="hot">Resume</button><button id="restart">Restart</button><button id="edit">Edit</button>
+    </div></div>
+  </div>
+</div>
+<div class="timeline">
+  <div class="row"><h2>Track editor</h2><span id="length">770 m</span><div class="space"></div>
+    <button class="icon" id="undo" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24"><path d="M10 5 4 11l6 6M4 11h10q7 0 7 8"/></svg></button>
+    <button class="icon" id="redo" aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24"><path d="M14 5l6 6-6 6m6-6H10q-7 0-7 8"/></svg></button>
+  </div>
+  <div class="row" id="brushes">
+    <button data-brush="1" aria-pressed="true"><i class="ring"></i>Ring</button>
+    <button data-brush="2"><i class="barrier"></i>Barrier</button>
+    <button data-brush="3"><i class="pad"></i>Boost</button>
+    <button data-brush="0">Erase</button>
+  </div>
+  <div id="map" aria-label="Three lanes, ten checkpoints"></div>
+  <div class="row scrub"><span>Start</span><input type="range" min="0" max="10" step="1" value="0" aria-label="Preview checkpoint" id="seek"><span>Finish</span></div>
+  <p id="tip" role="status">Choose a tool and tap a lane. Slide to preview each checkpoint.</p>
+</div>
+</section>
+<aside>
+<label for="name">Race name</label><input id="name" type="text" maxlength="36" placeholder="My race">
+<div class="row"><h2>Landscape</h2></div>
+<div id="routes" class="choices"><button data-route="0">Alpine</button><button data-route="1">Canyon</button><button data-route="2">Frost</button></div>
+<h2>Light</h2><div id="lights" class="choices"><button data-light="0">Sunset</button><button data-light="1">Day</button><button data-light="2">Dusk</button></div>
+<h2>Body paint</h2><div id="paints" class="row"></div>
+<div class="row adjust"><label for="speed">Top speed</label><output id="speedVal"></output></div>
+<input type="range" id="speed" min="90" max="210" step="10">
+<div class="row adjust"><label for="target">Time to beat</label><output id="targetVal"></output></div>
+<input type="range" id="target" min="14" max="60">
+<h2>Graphics</h2><div class="choices"><button data-mode="auto">Auto</button><button data-mode="high">High</button><button data-mode="eco">Eco</button></div>
+<div class="row saved"><span id="saveNote" role="status"></span><button id="reset">Reset</button></div>
+</aside>
+</main>
+<footer>OpenMontage &nbsp; / &nbsp; <a href="./game-creator.html">2D Game Creator</a></footer>
+<dialog id="transfer">
+<div class="row"><h2>Race files</h2><div class="space"></div><button class="icon" aria-label="Close" id="close">✕</button></div>
+<button id="html" class="hot">Download playable HTML</button>
+<p>Includes the 3D engine. Open in a WebGL browser to race offline.</p>
+<button id="json">Save editable project</button><button id="open">Open project file</button>
+<input type="file" id="upload" hidden accept=".json,application/json">
+<p id="message" role="status">Save a JSON copy before changing devices.</p>
+</dialog>
+<script src="./race-rules.js"></script>
+<script src="./rally-art.js"></script>
+<script src="./rally-scene.js"></script>
+<script type="module" src="./rally.js"></script>
+</body></html>
