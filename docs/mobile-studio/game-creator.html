@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#131827">
+<title>Game Creator · OpenMontage</title>
+<link rel="stylesheet" href="creator.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Studio">
+    <a class="square" href="./" aria-label="Back to Krunal AI Studio" title="Back to studio" data-icon="back"></a>
+    <h1>Game Creator</h1>
+    <div class="spacer"></div>
+    <button id="files" data-icon="download" aria-label="Export or import" title="Export or import"><span>Export</span></button>
+    <button id="play" class="primary" data-icon="play" disabled>Play</button>
+  </nav>
+</header>
+<main>
+  <div class="workspace">
+    <div class="row titlebar">
+      <label class="project"><input id="title" aria-label="Game title" maxlength="40" placeholder="Untitled game"><span data-icon="edit"></span></label>
+      <button class="square" id="undo" title="Undo" aria-label="Undo" data-icon="undo" disabled></button>
+      <button class="square" id="redo" title="Redo" aria-label="Redo" data-icon="redo" disabled></button>
+      <button class="square" id="grid" title="Show grid" aria-label="Show grid" aria-pressed="true" data-icon="grid"></button>
+    </div>
+    <div id="stage" aria-label="Level editor">
+      <div id="board"></div>
+      <div id="loading" role="status">Loading game engine…</div>
+    </div>
+    <div class="row tools-head"><h2>Level tools</h2><span id="saved" role="status">Ready</span></div>
+    <div id="tools" aria-label="Level tools"></div>
+    <p id="hint">Select a tool, then tap or drag on the map.</p>
+  </div>
+  <aside>
+    <h2>Game settings</h2>
+    <div class="options">
+      <h3>World</h3>
+      <div id="worlds"></div>
+      <div class="row label"><label for="speed">Run speed</label><output for="speed" id="speedOut"></output></div>
+      <input type="range" min="120" max="320" step="10" id="speed">
+      <div class="row label"><label for="jump">Jump height</label><output for="jump" id="jumpOut"></output></div>
+      <input type="range" min="2" max="4" step="0.5" id="jump">
+      <label class="switch"><input type="checkbox" id="collect">Collect all gems to finish</label>
+    </div>
+    <h2>Starter levels</h2>
+    <div id="templates"></div>
+    <p>Choose a layout to replace the map. Undo restores your previous level.</p>
+  </aside>
+</main>
+<footer>OpenMontage &nbsp; / &nbsp; Phaser 3.90 &nbsp; · &nbsp; Saves on this device</footer>
+<dialog id="transfer">
+  <div class="row"><h2>Game files</h2><button id="close" class="square" data-icon="close" aria-label="Close"></button></div>
+  <button id="html" class="primary" data-icon="download" disabled>Download playable HTML</button>
+  <p>Open the downloaded file in a browser to play offline. The game engine travels with it.</p>
+  <button id="json" data-icon="download">Save editable project</button>
+  <button id="open" data-icon="open">Open project file</button>
+  <input hidden type="file" accept=".json,application/json" id="upload">
+  <p id="message" role="status">Use a JSON project to keep editing on another device.</p>
+</dialog>
+<script src="vendor/phaser-arcade-3.90.0.min.js"></script>
+<script src="world.js"></script>
+<script src="platform.js"></script>
+<script src="creator.js"></script>
+</body>
+</html>
