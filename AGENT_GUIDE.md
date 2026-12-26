@@ -4,6 +4,19 @@ Start here. This is the complete operating guide and agent contract for OpenMont
 
 For architecture, key files, and conventions see [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md).
 
+## Game development
+
+For a playable game, game design, gameplay code, or playtesting, read
+[`router`](.agents/skills/router/SKILL.md) first. Open the selected specialist
+at `.agents/skills/<name>/SKILL.md` and resolve its resources relative to that
+folder. Use the target game's existing engine and version. The [installation
+notes](docs/gamedev-skills/README.md) describe the offline checks.
+
+A video with a game-like visual style or a game trailer still follows the
+video pipeline below. For a mixed request, apply the router to the playable
+work and the video pipeline to video production. Use free local tools for
+game work and respect the user's spending limit.
+
 ## First Interaction — Onboarding
 
 When the user's first message is vague, exploratory, or asks what you can do ("make me a video", "what can you do?", "help me create something", "I want to make content"), read the onboarding skill **before** doing anything else:
